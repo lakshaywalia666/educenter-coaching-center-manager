@@ -6,7 +6,7 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 
 POSTGRES_DB = os.getenv("POSTGRES_DB", "educenter")
 POSTGRES_USER = os.getenv("POSTGRES_USER", "educenter_user")
-POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD", "educenter_password")
+POSTGRES_PASSWORD = os.environ["POSTGRES_PASSWORD"]
 POSTGRES_HOST = os.getenv("POSTGRES_HOST", "postgres")
 POSTGRES_PORT = os.getenv("POSTGRES_PORT", "5432")
 

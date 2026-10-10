@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: postgres
-  namespace: educenter-os
+  namespace: educenter-management-platform
 spec:
   replicas: 1
   selector:

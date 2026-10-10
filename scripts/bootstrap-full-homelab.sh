@@ -3,13 +3,13 @@
 set -euo pipefail
 
 # ============================================================
-# EduCenter OS Full Homelab Bootstrap Script
+# EduCenter Management Platform Full Homelab Bootstrap Script
 # Fresh Ubuntu Server / Laptop Setup
 # ============================================================
 
-PROJECT_NAME="educenter-os"
-GITHUB_REPO="https://github.com/lakshaywalia666/educenter-os.git"
-APP_NAMESPACE="educenter-os"
+PROJECT_NAME="educenter-management-platform"
+GITHUB_REPO="https://github.com/lakshaywalia666/educenter-management-platform.git"
+APP_NAMESPACE="educenter-management-platform"
 
 SERVER_IP="${SERVER_IP:-192.168.1.18}"
 
@@ -21,7 +21,7 @@ PROMETHEUS_URL="http://${SERVER_IP}:30085"
 JENKINS_URL="http://${SERVER_IP}:30086"
 
 echo "============================================================"
-echo "🚀 EduCenter OS Full Homelab Bootstrap"
+echo "🚀 EduCenter Management Platform Full Homelab Bootstrap"
 echo "============================================================"
 echo "Server IP: ${SERVER_IP}"
 echo "Frontend: ${FRONTEND_URL}"
@@ -78,7 +78,7 @@ else
 fi
 
 echo ""
-echo "📦 Step 6: Cloning EduCenter OS repo if missing..."
+echo "📦 Step 6: Cloning EduCenter Management Platform repo if missing..."
 cd "$HOME"
 
 if [ ! -d "$HOME/${PROJECT_NAME}" ]; then
@@ -120,19 +120,19 @@ PY
 fi
 
 echo ""
-echo "🚢 Step 8: Deploying EduCenter OS Kubernetes manifests..."
+echo "🚢 Step 8: Deploying EduCenter Management Platform Kubernetes manifests..."
 kubectl apply -f k8s/ || true
 sleep 5
 kubectl apply -f k8s/
 
 echo ""
-echo "⏳ Waiting for EduCenter OS pods..."
+echo "⏳ Waiting for EduCenter Management Platform pods..."
 kubectl rollout status deployment/postgres -n "${APP_NAMESPACE}" --timeout=180s || true
 kubectl rollout status deployment/backend -n "${APP_NAMESPACE}" --timeout=180s || true
 kubectl rollout status deployment/frontend -n "${APP_NAMESPACE}" --timeout=180s || true
 
 echo ""
-echo "📡 EduCenter OS services:"
+echo "📡 EduCenter Management Platform services:"
 kubectl get svc -n "${APP_NAMESPACE}"
 
 echo ""
@@ -158,16 +158,16 @@ kubectl rollout status deployment/argocd-repo-server -n argocd --timeout=240s
 kubectl rollout status deployment/argocd-dex-server -n argocd --timeout=240s || true
 
 echo ""
-echo "🔁 Step 11: Creating Argo CD Application for EduCenter OS..."
-if [ -f argocd/educenter-os-app.yaml ]; then
-  kubectl apply -f argocd/educenter-os-app.yaml
+echo "🔁 Step 11: Creating Argo CD Application for EduCenter Management Platform..."
+if [ -f argocd/educenter-management-platform-app.yaml ]; then
+  kubectl apply -f argocd/educenter-management-platform-app.yaml
 else
   mkdir -p argocd
-  cat > argocd/educenter-os-app.yaml <<EOF
+  cat > argocd/educenter-management-platform-app.yaml <<EOF
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: educenter-os
+  name: educenter-management-platform
   namespace: argocd
 spec:
   project: default
@@ -177,7 +177,7 @@ spec:
     path: k8s
   destination:
     server: https://kubernetes.default.svc
-    namespace: educenter-os
+    namespace: educenter-management-platform
   syncPolicy:
     automated:
       prune: true
@@ -185,7 +185,7 @@ spec:
     syncOptions:
       - CreateNamespace=true
 EOF
-  kubectl apply -f argocd/educenter-os-app.yaml
+  kubectl apply -f argocd/educenter-management-platform-app.yaml
 fi
 
 echo ""
@@ -223,7 +223,7 @@ kubectl rollout status statefulset/jenkins -n jenkins --timeout=300s || true
 
 echo ""
 echo "============================================================"
-echo "✅ EduCenter OS Homelab Setup Complete"
+echo "✅ EduCenter Management Platform Homelab Setup Complete"
 echo "============================================================"
 echo ""
 echo "🌐 Application URLs"

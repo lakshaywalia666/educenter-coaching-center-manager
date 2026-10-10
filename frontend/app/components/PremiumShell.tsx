@@ -40,7 +40,7 @@ export default function PremiumShell({ children }: { children: React.ReactNode }
           <div className="brand-icon">
             <Layers3 size={24} />
           </div>
-          <span>EduCenter OS</span>
+          <span>EduCenter Management Platform</span>
         </div>
 
         <nav className="nav-list">

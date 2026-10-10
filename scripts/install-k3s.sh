@@ -3,7 +3,7 @@
 set -e
 
 echo "===================================="
-echo "EduCenter OS - K3s Install Script"
+echo "EduCenter Management Platform - K3s Install Script"
 echo "===================================="
 
 echo "Updating server packages..."

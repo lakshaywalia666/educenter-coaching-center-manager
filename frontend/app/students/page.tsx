@@ -16,7 +16,7 @@ type Student = {
   created_at: string;
 };
 
-const API_URL = "http://192.168.1.18:30081";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 export default function StudentsPage() {
   const [students, setStudents] = useState<Student[]>([]);

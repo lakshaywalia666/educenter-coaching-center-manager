@@ -1,3 +1,4 @@
+import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -17,18 +18,14 @@ from app.routers import (
 models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
-    title="EduCenter OS API",
-    description="Backend API for EduCenter OS",
+    title="EduCenter Management Platform API",
+    description="Backend API for EduCenter Management Platform",
     version="0.1.0",
 )
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-        "http://192.168.1.18:30080",
-    ],
+    allow_origins=os.getenv("CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(","),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -47,7 +44,7 @@ app.include_router(dashboard.router)
 @app.get("/")
 def read_root():
     return {
-        "message": "EduCenter OS API is running",
+        "message": "EduCenter Management Platform API is running",
         "status": "healthy",
         "version": "0.1.0",
     }
@@ -57,7 +54,7 @@ def read_root():
 def health_check():
     return {
         "status": "healthy",
-        "service": "educenter-os-api",
+        "service": "educenter-management-platform-api",
     }
 
 

@@ -42,7 +42,7 @@ type DashboardStats = {
   };
 };
 
-const API_BASE_URL = "http://192.168.1.18:30081";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 function getLocalTodayDate() {
   const today = new Date();
@@ -155,7 +155,7 @@ export default function HomePage() {
           <div className="hero-content">
             <span className="eyebrow">Welcome back, Admin</span>
             <h1>Good morning! 👋</h1>
-            <p>Here&apos;s what&apos;s happening at EduCenter OS today.</p>
+            <p>Here&apos;s what&apos;s happening at EduCenter Management Platform today.</p>
 
             <div className="hero-meta">
               <span>
@@ -384,7 +384,7 @@ export default function HomePage() {
 
           <div className="activity-row">
             <div className="activity-dot"></div>
-            <p>EduCenter OS dashboard connected to live Kubernetes backend.</p>
+            <p>EduCenter Management Platform dashboard connected to live Kubernetes backend.</p>
             <strong>Healthy</strong>
           </div>
         </section>

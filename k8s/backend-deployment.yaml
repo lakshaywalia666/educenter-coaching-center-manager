@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: backend
-  namespace: educenter-os
+  namespace: educenter-management-platform
 spec:
   replicas: 1
   selector:
@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: lakshaywalia666/educenter-os-backend:latest
+          image: lakshaywalia666/educenter-management-platform-backend:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 8000

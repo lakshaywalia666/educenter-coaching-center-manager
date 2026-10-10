@@ -3,7 +3,7 @@
 set -e
 
 echo "===================================="
-echo "EduCenter OS - Kubernetes Deploy"
+echo "EduCenter Management Platform - Kubernetes Deploy"
 echo "===================================="
 
 echo "Applying Kubernetes manifests..."
@@ -19,12 +19,12 @@ kubectl apply -f k8s/frontend-deployment.yaml
 kubectl apply -f k8s/frontend-service.yaml
 
 echo "Waiting for pods..."
-kubectl get pods -n educenter-os
+kubectl get pods -n educenter-management-platform
 
 echo "Deployment applied."
 echo ""
 echo "Check status:"
-echo "kubectl get all -n educenter-os"
+echo "kubectl get all -n educenter-management-platform"
 echo ""
 echo "Frontend service:"
-echo "kubectl get svc -n educenter-os"
+echo "kubectl get svc -n educenter-management-platform"

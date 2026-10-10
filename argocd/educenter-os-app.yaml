@@ -1,17 +1,17 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: educenter-os
+  name: educenter-management-platform
   namespace: argocd
 spec:
   project: default
   source:
-    repoURL: https://github.com/lakshaywalia666/educenter-os.git
+    repoURL: https://github.com/lakshaywalia666/educenter-management-platform.git
     targetRevision: main
     path: k8s
   destination:
     server: https://kubernetes.default.svc
-    namespace: educenter-os
+    namespace: educenter-management-platform
   syncPolicy:
     automated:
       prune: true

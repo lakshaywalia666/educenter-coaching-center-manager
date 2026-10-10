@@ -22,7 +22,7 @@ type MessageLog = {
   created_at: string;
 };
 
-const API_BASE_URL = "http://192.168.1.18:30081";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 function createMessageTemplate(
   messageType: string,
