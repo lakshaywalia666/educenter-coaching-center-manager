@@ -86,17 +86,24 @@ function StatCard({
 }
 
 export default function HomePage() {
-  const today = new Date();
-
-  const [feeMonth, setFeeMonth] = useState(today.getMonth() + 1);
-  const [feeYear, setFeeYear] = useState(today.getFullYear());
-  const [attendanceDate, setAttendanceDate] = useState(getLocalTodayDate());
+  const [today, setToday] = useState<Date | null>(null);
+  const [feeMonth, setFeeMonth] = useState(0);
+  const [feeYear, setFeeYear] = useState(0);
+  const [attendanceDate, setAttendanceDate] = useState("");
+  useEffect(() => {
+    const localNow = new Date();
+    setToday(localNow);
+    setFeeMonth(localNow.getMonth() + 1);
+    setFeeYear(localNow.getFullYear());
+    setAttendanceDate(getLocalTodayDate());
+  }, []);
 
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
   async function loadDashboardStats() {
+    if (!feeMonth || !feeYear || !attendanceDate) return;
     try {
       setLoading(true);
       setError("");
@@ -122,7 +129,7 @@ export default function HomePage() {
   useEffect(() => {
     loadDashboardStats();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [feeMonth, feeYear, attendanceDate]);
 
   const attendanceTotal =
     (stats?.attendance.present || 0) +
@@ -160,7 +167,7 @@ export default function HomePage() {
             <div className="hero-meta">
               <span>
                 <CalendarDays size={18} />
-                {today.toLocaleDateString("en-IN", {
+                {today?.toLocaleDateString("en-IN", {
                   weekday: "long",
                   day: "numeric",
                   month: "long",
@@ -169,7 +176,7 @@ export default function HomePage() {
               </span>
               <span>
                 <Zap size={18} />
-                Live homelab system
+                Live application data
               </span>
             </div>
           </div>
@@ -384,7 +391,7 @@ export default function HomePage() {
 
           <div className="activity-row">
             <div className="activity-dot"></div>
-            <p>EduCenter Management Platform dashboard connected to live Kubernetes backend.</p>
+            <p>EduCenter Management Platform dashboard connected to its live application backend.</p>
             <strong>Healthy</strong>
           </div>
         </section>
